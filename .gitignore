@@ -1,0 +1,15 @@
+# Environment / secrets
+.env
+credentials.json
+token.json
+
+# Intermediates - always regenerated, never committed
+.tmp/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS junk
+Thumbs.db
+.DS_Store

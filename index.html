@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automatic Water Dispenser · NMIET Mini Project</title>
+  <meta name="description" content="Contactless automatic water dispenser built with an Arduino Uno, IR sensor, relay, DC pump and I2C LCD. Interactive simulator, complete PPT, project report highlights and Arduino code.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338e1d6'/%3E%3Cstop offset='1' stop-color='%233a86ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 4C22 18 12 30 12 42a20 20 0 0 0 40 0C52 30 42 18 32 4Z' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="AquaDose home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="30" height="30"><path d="M32 4C22 18 12 30 12 42a20 20 0 0 0 40 0C52 30 42 18 32 4Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text"><strong>AquaDose</strong><small>Automatic Water Dispenser</small></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#ppt">PPT</a>
+        <a href="#report">Report</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#code">Arduino code</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> NMIET · Computer Science &amp; Engineering · Mini Project 2026–27</p>
+          <h1>Automatic<br><span class="grad">Water Dispenser</span></h1>
+          <p class="lede">A low-cost, contactless dispenser that senses your glass with an IR sensor, pours a measured volume using an Arduino Uno, and protects the pump from running dry.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#simulator">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              Try the working demo
+            </a>
+            <a class="btn btn-ghost" href="#ppt">View the PPT</a>
+            <a class="btn btn-ghost" href="#brag">Watch the brag reel</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>&lt; 0.5%</strong><span>average volume error</span></li>
+            <li><strong>&lt; 1 s</strong><span>response time</span></li>
+            <li><strong>₹2,060</strong><span>prototype cost</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-1"></div>
+          <div class="hero-orbit orbit-2"></div>
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <span class="chip chip-live"><i></i> SYSTEM READY</span>
+              <span class="hero-card-pin">D2 · D3 · D7 · D8 · D9 · D10</span>
+            </div>
+            <div class="hero-drop">
+              <svg viewBox="0 0 120 150" width="120" height="150">
+                <defs>
+                  <linearGradient id="dropGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#38e1d6"/>
+                    <stop offset="1" stop-color="#3a86ff"/>
+                  </linearGradient>
+                </defs>
+                <path d="M60 8C42 34 26 55 26 79a34 34 0 0 0 68 0C94 55 78 34 60 8Z" fill="url(#dropGrad)" opacity=".92"/>
+                <path d="M46 88c0 10 6 17 14 20" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="hero-lcd">
+              <span>READY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+              <span>Volume: 200 mL&nbsp;&nbsp;</span>
+            </div>
+            <div class="hero-card-bottom">
+              <span>IR detection</span><span>Dry-run protection</span><span>I²C feedback</span>
+            </div>
+          </div>
+          <span class="float-chip float-a">17.3 mL/s calibrated flow</span>
+          <span class="float-chip float-b">500 ms debounce</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BRAG REEL ================= -->
+    <section class="section brag-section" id="brag">
+      <div class="wrap brag-grid">
+        <div class="brag-copy">
+          <p class="eyebrow">Brag reel</p>
+          <h2>15 seconds through the project</h2>
+          <p class="section-sub">A quick tour of the site and its artifacts: the intro, the working simulator, the PPT, the report highlights and the Arduino code.</p>
+          <ul class="brag-chapters" aria-label="Reel chapters">
+            <li><span>00</span> Intro</li>
+            <li><span>03</span> Simulator</li>
+            <li><span>06</span> PPT</li>
+            <li><span>09</span> Report</li>
+            <li><span>11</span> Code</li>
+            <li><span>13</span> Outro</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="assets/video/aquadose-brag.webm" download>Download the video</a>
+          </div>
+        </div>
+        <div class="card brag-player">
+          <video controls preload="metadata" playsinline src="assets/video/aquadose-brag.webm" aria-label="AquaDose brag reel"></video>
+          <div class="brag-player-foot"><span>1280×720 · WebM · soundtrack</span><span>15 s</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OVERVIEW ================= -->
+    <section class="section" id="overview">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Project at a glance</p>
+          <h2>Touch-free water, measured every time</h2>
+          <p class="section-sub">An IR sensor detects the container, the Arduino checks the tank and runs the pump for exactly the time needed for the selected volume, then stops, beeps and waits for the glass to be removed.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card feature-card">
+            <span class="feature-icon icon-aqua">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2C8 7 5 10.5 5 14a7 7 0 0 0 14 0c0-3.5-3-7-7-12Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <h3>Contactless sensing</h3>
+            <p>The IR obstacle sensor spots a glass or bottle under the nozzle. A 500 ms debounce avoids false starts from hands or splashes.</p>
+          </article>
+          <article class="card feature-card">
+            <span class="feature-icon icon-blue">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 9h6v6H9z" fill="currentColor"/></svg>
+            </span>
+            <h3>Arduino control</h3>
+            <p>An Arduino Uno drives the relay using <code>millis()</code> timing, so sensor and safety checks keep running many times a second while pouring.</p>
+          </article>
+          <article class="card feature-card">
+            <span class="feature-icon icon-green">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Safety first</h3>
+            <p>A float switch disables the pump when the tank is low, and removing the container stops dispensing instantly. The relay is normally open.</p>
+          </article>
+          <article class="card feature-card">
+            <span class="feature-icon icon-amber">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 10h4M7 14h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Clear feedback</h3>
+            <p>A 16×2 I²C LCD, green/red LEDs and a buzzer show <em>ready</em>, <em>dispensing</em>, <em>done</em> or <em>refill tank</em> at every step.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SIMULATOR ================= -->
+    <section class="section section-alt" id="simulator">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Working project</p>
+          <h2>Interactive simulator</h2>
+          <p class="section-sub">This demo is styled after the hardware in the PPT (HC-SR04 level sensor, red / yellow / green LEDs) and mirrors the logic of the Arduino sketch: 500 ms container debounce, 17.3 mL/s flow, preset volume selection, stop-on-removal and dry-run protection. Place a cup, pick a volume and watch it pour.</p>
+        </div>
+
+        <div class="sim-grid">
+          <!-- ---------- STAGE ---------- -->
+          <div class="card sim-stage">
+            <div class="stage-head">
+              <span class="stage-title">Prototype · schematic view</span>
+              <span class="stage-status" id="status-pill">BOOTING</span>
+            </div>
+
+            <div class="device">
+              <!-- dispenser column -->
+              <div class="dispenser">
+                <div class="tank-block">
+                  <div class="ultrasonic" id="ultrasonic" title="HC-SR04 level sensor, as shown in the PPT">
+                    <span class="us-eye"></span><span class="us-eye"></span>
+                    <span class="us-wave" aria-hidden="true"></span>
+                  </div>
+                  <div class="tank" id="tank" role="img" aria-label="Water tank">
+                    <div class="tank-glass">
+                      <div class="tank-water" id="tank-water"></div>
+                      <div class="tank-bubbles" id="tank-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                      <div class="tank-pump" aria-hidden="true"><span>pump</span></div>
+                      <div class="float-switch" id="float-switch" aria-hidden="true">
+                        <span class="float-rod"></span>
+                        <span class="float-ball"></span>
+                      </div>
+                      <span class="tank-min">MIN</span>
+                    </div>
+                  </div>
+                  <div class="tank-meta">
+                    <span>Tank</span>
+                    <strong id="tank-label">1.80 L</strong>
+                  </div>
+                  <div class="us-meta">HC-SR04 · <span id="us-distance">6.0 cm</span></div>
+                </div>
+
+                <div class="tube" aria-hidden="true"></div>
+
+                <div class="nozzle-row">
+                  <div class="ir-module" id="ir-module" title="IR obstacle sensor">
+                    <span class="ir-led"></span>
+                    <span class="ir-beam" id="ir-beam"></span>
+                  </div>
+                  <div class="nozzle" aria-hidden="true"></div>
+                </div>
+
+                <div class="pour-zone">
+                  <div class="stream" id="stream" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <div class="cup-wrap" id="cup-zone" role="button" tabindex="0" aria-label="Cup position - click to place or remove the cup">
+                    <div class="cup" id="cup">
+                      <div class="cup-water" id="cup-water"></div>
+                      <span class="cup-shine" aria-hidden="true"></span>
+                    </div>
+                    <span class="cup-hint" id="cup-hint">click to place cup</span>
+                  </div>
+                  <div class="drip-tray" aria-hidden="true"><span></span><span></span><span></span></div>
+                </div>
+              </div>
+
+              <!-- electronics column -->
+              <div class="electronics">
+                <div class="board board-arduino">
+                  <div class="board-head">
+                    <span class="board-name">ARDUINO&nbsp;UNO</span>
+                    <span class="board-rev">R3</span>
+                  </div>
+                  <div class="board-body">
+                    <div class="usb-port" aria-hidden="true"></div>
+                    <div class="mcu" aria-hidden="true"><span>ATmega</span><small>328P</small></div>
+                    <div class="pin-rails" aria-hidden="true">
+                      <div class="pin-row">
+                        <i class="pin-dot" data-pin="2" id="pin-2"></i><span>D2</span>
+                        <i class="pin-dot" data-pin="3" id="pin-3"></i><span>D3</span>
+                        <i class="pin-dot" data-pin="4" id="pin-4"></i><span>D4</span>
+                        <i class="pin-dot" data-pin="7" id="pin-7"></i><span>D7</span>
+                      </div>
+                      <div class="pin-row">
+                        <i class="pin-dot" data-pin="8" id="pin-8"></i><span>D8</span>
+                        <i class="pin-dot" data-pin="9" id="pin-9"></i><span>D9</span>
+                        <i class="pin-dot" data-pin="10" id="pin-10"></i><span>D10</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="board-foot">
+                    <span>IR · float · button</span><span>relay · LCD</span>
+                  </div>
+                </div>
+
+                <div class="board board-relay">
+                  <div class="board-head"><span class="board-name">RELAY MODULE</span><span class="board-rev">5 V</span></div>
+                  <div class="relay-body">
+                    <div class="relay-block" aria-hidden="true"><span>SRD</span><small>05VDC</small></div>
+                    <div class="relay-side">
+                      <span class="relay-led" id="relay-led"></span>
+                      <div class="terminal" aria-hidden="true"><i></i><i></i><i></i></div>
+                    </div>
+                  </div>
+                  <div class="board-foot"><span>COM</span><span>NO</span><span id="relay-text">OFF</span></div>
+                </div>
+
+                <div class="io-strip">
+                  <div class="io-item"><span class="led green" id="led-green"></span><span>D8 green</span></div>
+                  <div class="io-item"><span class="led red" id="led-red"></span><span>D9 red</span></div>
+                  <div class="io-item"><span class="led yellow" id="led-yellow"></span><span>pump</span></div>
+                  <div class="io-item"><span class="buzzer" id="buzzer-indicator" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>D10 buzzer</span></div>
+                </div>
+
+                <div class="power-strip">
+                  <div class="power-pack" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                  <div class="power-copy"><strong>Power</strong><span>12 V 2 A adapter · battery pack</span></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="stage-note">Pin states are shown live on the board. The HC-SR04 and three-LED layout follow the PPT; the tank, cup and pump behave like the real prototype.</p>
+          </div>
+
+          <!-- ---------- PANEL ---------- -->
+          <div class="card sim-panel">
+            <div class="lcd" role="status" aria-live="polite" aria-label="LCD display">
+              <div class="lcd-inner">
+                <span class="lcd-line" id="lcd-line-1">AUTO WATER</span>
+                <span class="lcd-line" id="lcd-line-2">DISPENSER</span>
+              </div>
+              <span class="lcd-brand">16×2 I²C · 0x27</span>
+            </div>
+
+            <div class="volume-block">
+              <span class="control-label">Preset volume <small>(push button D4)</small></span>
+              <div class="volume-chips" id="volume-chips" role="group" aria-label="Select preset volume">
+                <button type="button" class="volume-chip" data-index="0">100 mL</button>
+                <button type="button" class="volume-chip is-active" data-index="1">200 mL</button>
+                <button type="button" class="volume-chip" data-index="2">250 mL</button>
+                <button type="button" class="volume-chip" data-index="3">500 mL</button>
+              </div>
+            </div>
+
+            <div class="progress-block">
+              <div class="progress-head"><span id="progress-label">Ready</span><span id="progress-value">0%</span></div>
+              <div class="progress-track"><div class="progress-fill" id="progress-bar"></div></div>
+            </div>
+
+            <div class="sim-controls">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-cup">Place cup</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-refill">Refill tank</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-drain">Drain tank</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">Reset</button>
+              <button type="button" class="btn btn-icon" id="btn-mute" aria-pressed="false" title="Toggle sound">
+                <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+
+            <div class="tank-control">
+              <label class="control-label" for="tank-slider">Tank level <strong id="tank-slider-label">1.80 L</strong></label>
+              <input type="range" id="tank-slider" min="0" max="2000" step="10" value="1800" aria-describedby="tank-help">
+              <span class="help" id="tank-help">Float switch reads LOW below 150 mL.</span>
+            </div>
+
+            <dl class="telemetry">
+              <div><dt>IR sensor · D2</dt><dd id="tel-ir">Clear</dd></div>
+              <div><dt>Float · D3</dt><dd id="tel-float">Water OK</dd></div>
+              <div><dt>Relay · D7</dt><dd id="tel-relay">OFF</dd></div>
+              <div><dt>Pump</dt><dd id="tel-pump">Idle</dd></div>
+              <div><dt>Dispensed</dt><dd id="tel-dispensed">0 mL</dd></div>
+              <div><dt>Time left</dt><dd id="tel-remaining">–</dd></div>
+            </dl>
+
+            <div class="led-legend" aria-label="LED meaning">
+              <span><i class="legend-dot green"></i>Green D8 · ready / dispensing</span>
+              <span><i class="legend-dot yellow"></i>Yellow · pump running</span>
+              <span><i class="legend-dot red"></i>Red D9 · tank empty only</span>
+            </div>
+
+            <div class="sim-log-wrap">
+              <span class="control-label">Event log</span>
+              <ul class="sim-log" id="sim-log" aria-live="polite"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PPT ================= -->
+    <section class="section" id="ppt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Presentation</p>
+          <h2>Our project PPT</h2>
+          <p class="section-sub">The complete 10-slide presentation submitted for the BEE mini project. Browse the slides here, or open the original file.</p>
+        </div>
+
+        <div class="ppt-layout">
+          <div class="ppt-viewer card">
+            <button type="button" class="ppt-nav" id="ppt-prev" aria-label="Previous slide">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <figure class="slide-frame">
+              <div class="slide-image-wrap" id="ppt-stage" title="Click to play or pause the slideshow">
+                <img id="ppt-image" src="assets/ppt/slide-01.jpeg" alt="Project presentation slide 1">
+                <button type="button" class="slide-play" id="ppt-play" aria-pressed="false">
+                  <svg class="icon-play" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                  <svg class="icon-pause" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+                  <span>Play slideshow</span>
+                </button>
+                <div class="slide-progress" aria-hidden="true"><i id="ppt-progress"></i></div>
+              </div>
+              <figcaption>
+                <span id="ppt-counter">Slide 1 of 10</span>
+                <span class="slide-dots" id="slide-dots" aria-hidden="true"></span>
+                <a href="assets/docs/automatic-water-dispenser-ppt.pptx" download>Download PPTX</a>
+              </figcaption>
+            </figure>
+            <button type="button" class="ppt-nav" id="ppt-next" aria-label="Next slide">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <div class="ppt-thumbs" id="ppt-thumbs" aria-label="Slide thumbnails"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REPORT ================= -->
+    <section class="section section-alt" id="report">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Project report</p>
+          <h2>The engineering behind it</h2>
+          <p class="section-sub">Key figures and findings from the mini project report: design, connections, calibration and test results.</p>
+        </div>
+
+        <div class="report-stats">
+          <div class="card stat-card"><strong>17.3 mL/s</strong><span>calibrated flow rate (520 mL in 30 s)</span></div>
+          <div class="card stat-card"><strong>0.6 s</strong><span>from cup placed to pump start</span></div>
+          <div class="card stat-card"><strong>&lt; 0.1 s</strong><span>stop time when cup is removed</span></div>
+          <div class="card stat-card"><strong>50 cycles</strong><span>no false start or missed detection</span></div>
+        </div>
+
+        <div class="report-grid">
+          <article class="card report-card">
+            <h3><span class="num">01</span> Abstract</h3>
+            <p>Safe drinking water should be easy to get without touching a shared tap. This project builds a contactless dispenser: an IR sensor detects a glass or bottle, an Arduino Uno switches a relay that powers a 12 V DC pump for the time equal to the selected volume, and a float switch protects the pump when the tank is empty. A 16×2 I²C LCD, LEDs and a buzzer report every state.</p>
+            <p class="report-note">Prototype result: average volume error below 0.5%, reaction within one second, total cost about ₹2,060.</p>
+          </article>
+
+          <article class="card report-card">
+            <h3><span class="num">02</span> Objectives</h3>
+            <ul class="tick-list">
+              <li>Start dispensing automatically, without touch, when a container is placed.</li>
+              <li>Deliver a repeatable preset volume: 100, 200, 250 or 500 mL.</li>
+              <li>Stop immediately if the container is removed.</li>
+              <li>Protect the pump from dry running by sensing tank level.</li>
+              <li>Give clear feedback through LEDs, buzzer and LCD.</li>
+              <li>Keep the cost low using commonly available components.</li>
+              <li>Test the prototype for accuracy, response time and reliability.</li>
+            </ul>
+          </article>
+
+          <article class="card report-card report-card-wide">
+            <h3><span class="num">03</span> How a cycle works</h3>
+            <ol class="steps">
+              <li><span>1</span><div><strong>Detect</strong><p>The IR sensor looks for a container under the nozzle. The reading must stay stable for 500 ms.</p></div></li>
+              <li><span>2</span><div><strong>Check the tank</strong><p>If the float switch says the tank is low, the red LED comes on, the LCD shows <em>REFILL TANK</em> and the pump stays off.</p></div></li>
+              <li><span>3</span><div><strong>Pour</strong><p>The relay energises the pump for <code>t = V ÷ 17.3</code> seconds while the sensors are checked continuously.</p></div></li>
+              <li><span>4</span><div><strong>Stop &amp; feedback</strong><p>Pump off, buzzer beep, LCD shows <em>DONE</em> (or <em>STOPPED</em> if the cup was removed or the tank ran low).</p></div></li>
+              <li><span>5</span><div><strong>Wait for removal</strong><p>The next cycle cannot start until the container is taken away, so the same glass is never filled twice.</p></div></li>
+            </ol>
+          </article>
+
+          <article class="card report-card">
+            <h3><span class="num">04</span> Pin connections</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Arduino pin</th><th>Connected to</th><th>Logic</th></tr></thead>
+                <tbody>
+                  <tr><td>D2</td><td>IR sensor OUT</td><td>LOW = container detected</td></tr>
+                  <tr><td>D3</td><td>Float switch</td><td>LOW = water present</td></tr>
+                  <tr><td>D4</td><td>Push button</td><td>LOW = pressed</td></tr>
+                  <tr><td>D7</td><td>Relay IN</td><td>LOW = relay ON</td></tr>
+                  <tr><td>D8</td><td>Green LED</td><td>Ready / dispensing</td></tr>
+                  <tr><td>D9</td><td>Red LED</td><td>Tank empty / fault</td></tr>
+                  <tr><td>D10</td><td>Buzzer</td><td>Audible feedback</td></tr>
+                  <tr><td>A4 / A5</td><td>LCD SDA / SCL</td><td>I²C data / clock</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card report-card">
+            <h3><span class="num">05</span> Volume accuracy</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Target</th><th>Mean measured</th><th>Mean error</th></tr></thead>
+                <tbody>
+                  <tr><td>100 mL</td><td>99.6 mL</td><td>−0.4%</td></tr>
+                  <tr><td>200 mL</td><td>199.2 mL</td><td>−0.4%</td></tr>
+                  <tr><td>250 mL</td><td>250.4 mL</td><td>+0.2%</td></tr>
+                  <tr><td>500 mL</td><td>498.4 mL</td><td>−0.3%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="report-note">Five trials per volume. Largest single-trial deviation: 4% (at 100 mL).</p>
+          </article>
+
+          <article class="card report-card report-card-wide">
+            <h3><span class="num">06</span> Bill of materials</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Component</th><th>Specification</th><th>Role</th><th class="ta-r">Cost</th></tr></thead>
+                <tbody>
+                  <tr><td>Arduino Uno R3</td><td>ATmega328P · 16 MHz</td><td>Main controller</td><td class="ta-r">₹550</td></tr>
+                  <tr><td>IR obstacle sensor</td><td>LM393 · 2–30 cm adjustable</td><td>Container detection</td><td class="ta-r">₹60</td></tr>
+                  <tr><td>Float switch</td><td>Reed type, normally open</td><td>Tank level</td><td class="ta-r">₹120</td></tr>
+                  <tr><td>Relay module</td><td>5 V, 1 channel, opto-isolated</td><td>Switches pump</td><td class="ta-r">₹70</td></tr>
+                  <tr><td>DC water pump</td><td>12 V · 0.6 A submersible</td><td>Moves water</td><td class="ta-r">₹250</td></tr>
+                  <tr><td>16×2 LCD + I²C</td><td>HD44780 · address 0x27</td><td>Status display</td><td class="ta-r">₹200</td></tr>
+                  <tr><td>LEDs, resistors, diode, button, buzzer</td><td>1N4007, 220 Ω, 10 kΩ</td><td>Feedback &amp; protection</td><td class="ta-r">₹50</td></tr>
+                  <tr><td>12 V 2 A adapter</td><td>DC power supply</td><td>System supply</td><td class="ta-r">₹250</td></tr>
+                  <tr><td>Tube, nozzle, tank, board, enclosure</td><td>6 mm silicone · 2 L · acrylic</td><td>Hydraulics &amp; housing</td><td class="ta-r">₹510</td></tr>
+                  <tr class="row-total"><td colspan="3">Total (approx.)</td><td class="ta-r">₹2,060</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div class="report-cta">
+          <div>
+            <strong>Want the whole document?</strong>
+            <span>15 pages: literature survey, design calculations, testing, cost estimate, references and appendix.</span>
+          </div>
+          <a class="btn btn-primary" href="assets/docs/automatic-water-dispenser-report.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 13h6M9 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Open the report PDF
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY ================= -->
+    <section class="section" id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Project images</p>
+          <h2>The build</h2>
+          <p class="section-sub">Photographs and controller artwork from the project. Click an image to view it larger.</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid">
+          <div class="card gallery-empty">
+            <span class="gallery-empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="m4 18 5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </span>
+            <strong>New project photos coming soon</strong>
+            <p>The old images have been removed. Send the new ones and they will be placed here. Files go in <code>assets/project/</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CODE ================= -->
+    <section class="section section-alt" id="code">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Appendix A</p>
+          <h2>Arduino Uno code</h2>
+          <p class="section-sub">The complete sketch that runs the dispenser. It compiles for the Arduino Uno with the <code>LiquidCrystal_I2C</code> library.</p>
+        </div>
+
+        <div class="code-card">
+          <div class="code-toolbar">
+            <div class="code-file">
+              <span class="code-dot red"></span><span class="code-dot amber"></span><span class="code-dot green"></span>
+              <span class="filename">automatic_water_dispenser.ino</span>
+            </div>
+            <div class="code-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="copy-code">Copy</button>
+              <a class="btn btn-ghost btn-sm" href="code/automatic_water_dispenser.ino" download>Download .ino</a>
+            </div>
+          </div>
+          <pre class="code-scroll"><code id="sketch-code">// Automatic Water Dispenser System
+// Board: Arduino Uno | Library: LiquidCrystal_I2C
+#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+// ---- Pin definitions ----
+const int IR_PIN     = 2;   // LOW when container detected
+const int FLOAT_PIN  = 3;   // LOW when water present (INPUT_PULLUP)
+const int BUTTON_PIN = 4;   // LOW when pressed (INPUT_PULLUP)
+const int RELAY_PIN  = 7;   // active-low relay module
+const int GREEN_LED  = 8;
+const int RED_LED    = 9;
+const int BUZZER     = 10;
+
+// ---- Settings ----
+const unsigned int volumes[] = {100, 200, 250, 500};  // mL
+const byte NUM_VOLUMES = 4;
+const float FLOW_ML_PER_S = 17.3;        // from calibration
+const unsigned long DETECT_MS = 500;     // debounce time
+byte volIndex = 1;                       // default 200 mL
+
+void pumpOn()  { digitalWrite(RELAY_PIN, LOW);  }
+void pumpOff() { digitalWrite(RELAY_PIN, HIGH); }
+bool tankHasWater() { return digitalRead(FLOAT_PIN) == LOW; }
+bool irSeesObject() { return digitalRead(IR_PIN) == LOW; }
+
+void show(const char* l1, const char* l2) {
+  lcd.clear();
+  lcd.setCursor(0, 0); lcd.print(l1);
+  lcd.setCursor(0, 1); lcd.print(l2);
+}
+
+void beep(int ms) {
+  digitalWrite(BUZZER, HIGH); delay(ms); digitalWrite(BUZZER, LOW);
+}
+
+void showReady() {
+  lcd.setCursor(0, 0); lcd.print("READY           ");
+  lcd.setCursor(0, 1);
+  lcd.print("Volume: "); lcd.print(volumes[volIndex]); lcd.print(" mL  ");
+}
+
+void handleButton() {
+  if (digitalRead(BUTTON_PIN) == LOW) {
+    delay(30);                                   // debounce
+    if (digitalRead(BUTTON_PIN) == LOW) {
+      volIndex = (volIndex + 1) % NUM_VOLUMES;
+      beep(40);
+      while (digitalRead(BUTTON_PIN) == LOW) { } // wait for release
+    }
+  }
+}
+
+// true if an object stays in front of the IR sensor for DETECT_MS
+bool containerDetected() {
+  if (!irSeesObject()) return false;
+  unsigned long t0 = millis();
+  while (millis() - t0 &lt; DETECT_MS) {
+    if (!irSeesObject()) return false;
+  }
+  return true;
+}
+
+void dispense() {
+  unsigned long runTime =
+      (unsigned long)((volumes[volIndex] / FLOW_ML_PER_S) * 1000.0);
+
+  show("DISPENSING...", "");
+  pumpOn();
+
+  unsigned long start = millis();
+  bool stoppedEarly = false;
+
+  while (millis() - start &lt; runTime) {
+    if (!irSeesObject() || !tankHasWater()) {    // safety checks
+      stoppedEarly = true;
+      break;
+    }
+  }
+
+  pumpOff();
+
+  if (stoppedEarly) {
+    show("STOPPED", "Check container");
+    beep(300);
+  } else {
+    show("DONE", "Take your water");
+    beep(150); delay(100); beep(150);
+  }
+}
+
+void waitForRemoval() {
+  while (irSeesObject()) { delay(100); }
+  delay(300);
+}
+
+void setup() {
+  pinMode(IR_PIN, INPUT);
+  pinMode(FLOAT_PIN, INPUT_PULLUP);
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+  pinMode(RELAY_PIN, OUTPUT);
+  pinMode(GREEN_LED, OUTPUT);
+  pinMode(RED_LED, OUTPUT);
+  pinMode(BUZZER, OUTPUT);
+
+  pumpOff();                                     // safe default
+
+  lcd.init();
+  lcd.backlight();
+  show("AUTO WATER", "DISPENSER");
+  delay(1500);
+}
+
+void loop() {
+  handleButton();
+
+  if (!tankHasWater()) {                         // dry-run protection
+    pumpOff();
+    digitalWrite(GREEN_LED, LOW);
+    digitalWrite(RED_LED, HIGH);
+    show("REFILL TANK", "Pump disabled");
+    delay(300);
+    return;
+  }
+
+  digitalWrite(RED_LED, LOW);
+  digitalWrite(GREEN_LED, HIGH);
+  showReady();
+
+  if (containerDetected()) {
+    dispense();
+    waitForRemoval();
+  }
+}</code></pre>
+          <div class="code-footer">
+            <span>Board: Arduino Uno · Library: LiquidCrystal_I2C · Relay active-LOW</span>
+            <span>Flow: 17.3 mL/s · Debounce: 500 ms</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="28" height="28"><path d="M32 4C22 18 12 30 12 42a20 20 0 0 0 40 0C52 30 42 18 32 4Z" fill="currentColor"/></svg>
+        </span>
+        <div><strong>Automatic Water Dispenser</strong><span>NMIET, Talegaon Dabhade, Pune</span></div>
+      </div>
+      <div class="footer-meta">
+        <span>Department of Computer Science &amp; Engineering</span>
+        <span>Course: EEE · Academic year 2026–27</span>
+      </div>
+      <div class="footer-team">
+        <span>Team</span>
+        <p>Utkarsh Sharma · Soham Khare · Soham Bhange · Srishti Bhenge · Prithviraj</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>Hardware: Arduino Uno + IR + relay + DC pump + I²C LCD</span>
+      <span>Website: HTML · CSS · JavaScript</span>
+    </div>
+  </footer>
+
+  <!-- lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close image viewer">×</button>
+    <figure>
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
